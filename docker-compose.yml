@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: store-mysql
+    ports:
+      - "3308:3306"
+    environment:
+      # 값은 .env 파일에서 읽는다 (.env.example 참고)
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?.env 파일에 MYSQL_ROOT_PASSWORD를 설정하세요}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?.env 파일에 MYSQL_DATABASE를 설정하세요}
+      MYSQL_USER: ${MYSQL_USER:?.env 파일에 MYSQL_USER를 설정하세요}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?.env 파일에 MYSQL_PASSWORD를 설정하세요}
+    volumes:
+      # 처음 실행할 때 스키마와 샘플 데이터를 순서대로 넣는다.
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/sample_data.sql:/docker-entrypoint-initdb.d/02_sample_data.sql:ro
+      - store_data:/var/lib/mysql
+
+volumes:
+  store_data:

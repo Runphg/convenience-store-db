@@ -1,0 +1,9 @@
+# 접속 정보
+.env
+
+# 빌드 결과
+store_cli
+*.o
+
+# macOS
+.DS_Store
